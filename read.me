@@ -1,0 +1,40 @@
+- POST /tarefas
+  - Body JSON: { "descricao": "texto", "concluida": true|false (opcional) }
+  - Resposta: 201 Created com o objeto criado.
+
+- GET /tarefas
+  - Lista todas as tarefas. 200 OK.
+
+- GET /tarefas/:id
+  - Retorna tarefa por id. 200 OK ou 404 Not Found.
+
+- PUT /tarefas/:id
+  - Atualiza campos (descricao, concluida). Ex.: { "descricao": "...", "concluida": true }
+  - 200 OK (retorna objeto atualizado) ou 404/400.
+
+- DELETE /tarefas/:id
+  - Remove tarefa. 204 No Content ou 404 Not Found.
+
+- PATCH /tarefas/:id/concluida
+  - Altera apenas o status 'concluida'.
+    - Se enviar body { "concluida": true } => define explicitamente
+    - Se não enviar body => faz toggle (true → false, false → true)
+  - 200 OK (retorna objeto atualizado)
+
+## Testes
+Use Insomnia, Postman ou curl. Exemplos com curl:
+
+Criar:
+curl -X POST http://localhost:3000/tarefas -H "Content-Type: application/json" -d '{"descricao":"Comprar leite"}'
+
+Listar:
+curl http://localhost:3000/tarefas
+
+Atualizar:
+curl -X PUT http://localhost:3000/tarefas/1 -H "Content-Type: application/json" -d '{"descricao":"Nova descrição", "concluida":false}'
+
+Alterar apenas concluida:
+curl -X PATCH http://localhost:3000/tarefas/1/concluida -H "Content-Type: application/json" -d '{"concluida":true}'
+
+Deletar:
+curl -X DELETE http://localhost:3000/tarefas/1
